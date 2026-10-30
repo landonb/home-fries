@@ -260,7 +260,7 @@ home_fries_create_aliases_rg_options() {
   #     gr foo | gr ("|bar")
   claim_alias_or_warn "grpt" "rg_producer_consumer --passthru"
 
-  # USAGE: Because pipeline stages each run in a subprocesses,
+  # USAGE: Because pipeline stages each run in a subprocess,
   # the /tmp/tag_aliases `e1` commands et al. cannot be wired
   # from `gr` (rg_producer_consumer) pipeline.
   # - So either call `gr` and then call `ee` to load aliases;
