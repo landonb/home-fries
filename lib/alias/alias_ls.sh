@@ -13,6 +13,8 @@ home_fries_aliases_wire_ls() {
 
   # 2015-01-20: Using --color=tty still works, but `man` says use --color=auto.
   local color_auto="--color=auto"
+  local classify_never="--classify=never"
+  local classify_always="--classify=always"
 
   # Human readable /bin/ls that classifies files, shows all-
   # most all entries (excludes ./ and ../), and uses colour.
@@ -174,6 +176,7 @@ function l() {
 #   preserved here and not commented so you can compare
 #   implementations.
 if ${_HF_LS_EVAL_UNSAFE:-false}; then
+  # ISOFF/2026-11-01: Non-standard branch.
   print_file_url_friendly_ls_alias_unsafe() {
     printf "%s" "\
       _ls() {
@@ -188,11 +191,16 @@ if ${_HF_LS_EVAL_UNSAFE:-false}; then
   }
 else
   # For claim_alias_or_warn that eval's "safe" ${variable@Q}.
+  # - FEATR: Author uses `ls -1` to print dir. list *to be copied*,
+  #   so no funny characters, please.
+  #   - REFER: -F, --classify[=WHEN] append indicator (one of */=>@|)....
   print_file_url_friendly_ls_alias() {
     printf "%s" "\
       _ls() {
-        if [ \$# -gt 1 ]; then
-          ${ls_cmd} -hFA ${color_auto} \"\$@\";
+        if [ \"\$1\" = \"-1\" ]; then
+          ${ls_cmd} -hA ${classify_never} ${color_auto} \"\$@\";
+        elif [ \$# -gt 1 ]; then
+          ${ls_cmd} -hA ${classify_always} ${color_auto} \"\$@\";
         else
           echo \"'\${1:-.}'\" | command sed -e \"s#^'file://#'#g\" | xargs ${ls_cmd} -hFA --color=auto;
         fi;
