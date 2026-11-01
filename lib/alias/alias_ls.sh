@@ -12,7 +12,7 @@ home_fries_aliases_wire_ls() {
   local ls_cmd="$(_hf_gls_or_ls)"
 
   # 2015-01-20: Using --color=tty still works, but `man` says use --color=auto.
-  local color_opt="--color=auto"
+  local color_auto="--color=auto"
 
   # Human readable /bin/ls that classifies files, shows all-
   # most all entries (excludes ./ and ../), and uses colour.
@@ -21,7 +21,7 @@ home_fries_aliases_wire_ls() {
   # Compact /bin/ls listing (same as -hFA, really), but list
   # directories first, which seems to make the output cleaner.
   # - See `l` function, below, so we can pipe to tail and get rid of "total" line.
-  #  alias l="${ls_cmd} -lhFA ${color_opt} --group-directories-first"
+  #  alias l="${ls_cmd} -lhFA ${color_auto} --group-directories-first"
 
   # ***
 
@@ -33,14 +33,14 @@ home_fries_aliases_wire_ls() {
   #     as similarly as possible, so author assumes you want the new
   #     `ll` function.
   # - But we'll keep this for posterity, suffixed with an 'X'.
-  claim_alias_or_warn "llX" "${ls_cmd} -lhFa ${color_opt}"
+  claim_alias_or_warn "llX" "${ls_cmd} -lhFa ${color_auto}"
 
   # 2017-07-10: Show ISO timestamps.
   # - E.g., "2024-04-14 14:57" instead of "Jun 12 13:52".
   claim_alias_or_warn "lllX" "llX --time-style=long-iso"
 
   # Reverse sort by time. [2022-11-04: I use this very often.]
-  claim_alias_or_warn "lo" "${ls_cmd} -lhFa -rt ${color_opt}"
+  claim_alias_or_warn "lo" "${ls_cmd} -lhFa -rt ${color_auto}"
 
   # Reverse sort by time; show ISO dates.
   # - [2022-11-04: I (almost?) never use either ISO option.
@@ -49,8 +49,8 @@ home_fries_aliases_wire_ls() {
 
   # Sort by size, from largest (empties last). [2022-11-04: I use this sometimes.]
   # - Huh, this conflicts with /bin/lS on macOS, some alternative `ls`, not sure.
-  #  claim_alias_or_warn "lS" "${ls_cmd} ${color_opt} -lhFaS"
-  alias lS="${ls_cmd} ${color_opt} -lhFaS"
+  #  claim_alias_or_warn "lS" "${ls_cmd} ${color_auto} -lhFaS"
+  alias lS="${ls_cmd} ${color_auto} -lhFaS"
 
   # Sort by size, largest last. [2022-11-04: I'd forgotten about this one.]
   claim_alias_or_warn "lS-" "${ls_cmd} -lFaS --color=always | sort -n -k5"
@@ -61,7 +61,7 @@ home_fries_aliases_wire_ls() {
   # and do not list group name (add -G).
 
   # Long listing, which includes ./ and ../, without owner.
-  claim_alias_or_warn "LL" "${ls_cmd} -gGhFa ${color_opt}"
+  claim_alias_or_warn "LL" "${ls_cmd} -gGhFa ${color_auto}"
 
   # Reverse sort by time, without owner.
   claim_alias_or_warn "LO" "LL -rt"
@@ -178,7 +178,7 @@ if ${_HF_LS_EVAL_UNSAFE:-false}; then
     printf "%s" "\
       _ls() {
         if [ \\\$# -gt 1 ]; then
-          ${ls_cmd} -hFA ${color_opt} \\\"\\\$@\\\";
+          ${ls_cmd} -hFA ${color_auto} \\\"\\\$@\\\";
         else
           echo \\\"'\\\${1:-.}'\\\" | command sed -e \\\"s#^'file://#'#g\\\" | xargs ${ls_cmd} -hFA --color=auto;
         fi;
@@ -192,7 +192,7 @@ else
     printf "%s" "\
       _ls() {
         if [ \$# -gt 1 ]; then
-          ${ls_cmd} -hFA ${color_opt} \"\$@\";
+          ${ls_cmd} -hFA ${color_auto} \"\$@\";
         else
           echo \"'\${1:-.}'\" | command sed -e \"s#^'file://#'#g\" | xargs ${ls_cmd} -hFA --color=auto;
         fi;
