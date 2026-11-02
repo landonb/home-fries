@@ -80,7 +80,7 @@ _hf_jit_configure_manpath() {
     fi
   done
 
-  local local_man_path="${HOME}/.local/share/man"
+  local local_man_path="${XDG_DATA_HOME:-${HOME}/.local/share}/man"
   # Doesn't hurt to add path that doesn't exist, which supports
   # user later `mr install`'ing man docs and not having to fiddle
   # with the man path. So skipping directory check:

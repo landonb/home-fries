@@ -17,8 +17,8 @@ source_deps() {
   # See:
   #   https://github.com/postmodern/ruby-install
   #   https://github.com/postmodern/chruby
-  if [ -f "${HOME}/.local/share/chruby/chruby.sh" ]; then
-    . "${HOME}/.local/share/chruby/chruby.sh"
+  if [ -f "${XDG_DATA_HOME:-${HOME}/.local/share}/chruby/chruby.sh" ]; then
+    . "${XDG_DATA_HOME:-${HOME}/.local/share}/chruby/chruby.sh"
   elif [ -f /usr/local/share/chruby/chruby.sh ]; then
     . /usr/local/share/chruby/chruby.sh
   fi
@@ -169,7 +169,7 @@ patch_export_chruby_use() {
 
   # See chruby_use in
   #   /usr/local/share/chruby/chruby.sh
-  #   ${HOME}/.local/share/chruby/chruby.sh
+  #   ${XDG_DATA_HOME:-${HOME}/.local/share}/chruby/chruby.sh
 
   # Here's our *monkey patch!*
   chruby_use() {

@@ -20,7 +20,7 @@ home_fries_aliases_wire_gimp() {
 home_fries_create_alias_gimp_flatpak() {
   # SAVVY/2023-04-23: This directory created on first run, so unreliable.
   #  [ -d "${HOME}/.var/app/org.gimp.GIMP" ] || return 0
-  [ -d "${HOME}/.local/share/flatpak/app/org.gimp.GIMP" ] ||
+  [ -d "${XDG_DATA_HOME:-${HOME}/.local/share}/flatpak/app/org.gimp.GIMP" ] ||
     [ -d "/var/lib/flatpak/app/org.gimp.GIMP" ] ||
     return 0
   # See also:
