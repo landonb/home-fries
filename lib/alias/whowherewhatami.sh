@@ -38,6 +38,13 @@ home_fries_aliases_wire_amis() {
     "echo -e 'You are in the here and now.\nwhenami: command not found'"
   claim_alias_or_warn "whyami" \
     "echo -e 'Because you gotta be somebody.\nwhyami: command not found'"
+  claim_alias_or_warn "whathami" \
+    "echo '𝐒𝗋𝗌ᥣ𝗒? 🤨⁉️ 🤦⁉️ 😑 (¬_¬\") (눈_눈) (¬_¬) 🤔
+    ѕяѕℓу?    ( ｡ •̀ ᴖ •́ ｡)   §r§l¥? 
+                          🤬            ֆʀֆʟʏ?
+        “(ノ _ <,, )          𝕊𝕣𝕤𝕝𝕪?
+
+    🤑' >&2"
 }
 
 # +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ #
