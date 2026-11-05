@@ -16,9 +16,11 @@ home_fries_aliases_wire_ls() {
   local classify_never="--classify=never"
   local classify_always="--classify=always"
 
+  local force=false
+  test "$(type -t "ls")" != "file" || force=true
   # Human readable /bin/ls that classifies files, shows all-
   # most all entries (excludes ./ and ../), and uses colour.
-  claim_alias_or_warn "ls" "$(print_file_url_friendly_ls_alias)" ${_force:-true}
+  claim_alias_or_warn "ls" "$(print_file_url_friendly_ls_alias)" ${force}
 
   # Compact /bin/ls listing (same as -hFA, really), but list
   # directories first, which seems to make the output cleaner.
@@ -72,7 +74,9 @@ home_fries_aliases_wire_ls() {
 
   # REFER/2025-11-11: Colorful aliases inspired by Debian 13 stock ~/.bashrc.
 
-  claim_alias_or_warn "dir" "dir --color=auto" ${_force:-true}
+  local force=false
+  test "$(type -t "dir")" != "file" || force=true
+  claim_alias_or_warn "dir" "dir --color=auto" ${force}
 
   local vdir
   if vdir="$(
@@ -80,7 +84,9 @@ home_fries_aliases_wire_ls() {
     # Fallback Homebrew vdir.
     command -v vdir || command -v gvdir
   )"; then
-    claim_alias_or_warn "vdir" "${vdir} --color=auto" ${_force:-true}
+    local force=false
+    test "$(type -t "vdir")" != "file" || force=true
+    claim_alias_or_warn "vdir" "${vdir} --color=auto" ${force}
   fi
 }
 

@@ -35,9 +35,11 @@ home_fries_create_alias_gimp_flatpak() {
   # CXREF:
   # ~/.local/share/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop
 
+  local force=false
+  test "$(type -t "gimp")" != "file" || force=true
   # Note this might shadow /usr/bin/gimp if installed via APT.
   # - REFER: Add "//stable" as suggested by https://www.gimp.org/downloads/.
-  claim_alias_or_warn "gimp" "flatpak run org.gimp.GIMP//stable" ${_force:-true}
+  claim_alias_or_warn "gimp" "flatpak run org.gimp.GIMP//stable" ${force}
 }
 
 # +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ #
@@ -66,9 +68,7 @@ home_fries_create_alias_gimp_macos() {
   #   alias gimp="open /Applications/GIMP.app"
   #   gimp path/to/image
   local force=false
-  if [ "$(command -v gimp)" = "${HOMEBREW_PREFIX}/bin/gimp" ]; then
-    force=true
-  fi
+  test "$(type -t "gimp")" != "file" || force=true
   claim_alias_or_warn "gimp" "/Applications/GIMP.app/Contents/MacOS/gimp" "${force}"
 }
 

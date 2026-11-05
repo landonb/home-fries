@@ -78,7 +78,9 @@ check_deps() {
 #       sed "s/^\(.* \/media\/${LOGNAME}\/[^ ]\+\)\$/"$(attr_bold)$(fg_skyblue)"\1"$(attr_reset)"/g" |
 
 home_fries_aliases_wire_df() {
-  claim_alias_or_warn "df" "_hf_df" ${_force:-true}
+  local force=false
+  test "$(type -t "df")" != "file" || force=true
+  claim_alias_or_warn "df" "_hf_df" ${force}
 }
 
 _hf_df() {

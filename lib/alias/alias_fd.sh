@@ -22,7 +22,9 @@ home_fries_aliases_wire_fd() {
 
   if _hf_fd_abs_path >/dev/null; then
     # HOMEFRIES_FD_EXEC_BATCH=eza
-    claim_alias_or_warn "fd" "_hf_fd -I" ${_force:-true}
+    local force=false
+    test "$(type -t "fd")" != "file" || force=true
+    claim_alias_or_warn "fd" "_hf_fd -I" ${force}
 
     # Without the --no-ignore.
     claim_alias_or_warn "fdi" "_hf_fd"
