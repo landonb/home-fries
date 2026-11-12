@@ -25,7 +25,8 @@ must_sourced() {
 }
 
 # ============================================================================
-# *** Bash stack trace, of sorts.
+# *** Bash stack trace, of sorts. CRUMB: Print shell command stacktrace.
+# - CALSO/CRUMB: 'caller' includes FUNCNAME, BASH_LINENO, BASH_SOURCE, etc.
 
 # http://wiki.bash-hackers.org/commands/builtin/caller
 
