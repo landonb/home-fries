@@ -38,6 +38,12 @@ pushd_alias() {
   eval "alias ${name}='_hf_pushd_with_args \"${name}\"$(printf ' \"%s\"' "$@")'"
 }
 
+# COUNT/2026-11-14: Home-fries + DepoXy + Author' DXC define ~270 pushd aliases:
+#   alias | grep -i _hf_pushd_with_args | sort | wc -l
+# - Question is, how many do I actually remember or use?
+#   - Though most are mnemonic, so... a lot? =)
+# - Also, majority starts with 'cd', ~243:
+#   alias | grep _hf_pushd_with_args | grep 'alias cd' | sort | wc -l
 _hf_pushd_with_args() {
   local alias_name="$1"
   local target_dir="$2"
