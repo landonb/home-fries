@@ -237,7 +237,11 @@ home_fries_create_aliases_rg_options() {
       --colors 'column:none' \
       --colors 'match:bg:white'"
 
+  # *** Conveniences.
+
   claim_alias_or_warn "rgg" "rg --ignore-parent"
+
+  # *** Dualing Matches
 
   # USAGE: Search for lines containing two distinct terms,
   # in either order, and highlight the matches differently,
