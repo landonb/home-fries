@@ -239,7 +239,10 @@ home_fries_create_aliases_rg_options() {
 
   # *** Conveniences.
 
-  claim_alias_or_warn "rgg" "rg --ignore-parent"
+  # PREVY/2026-11-15: Was at 'rgg', but rarely use, so
+  # make the alias name more identifiable.
+  #   claim_alias_or_warn "rgg" "rg --ignore-parent"
+  claim_alias_or_warn "rgip" "rg --ignore-parent"
 
   # *** Dualing Matches
 
