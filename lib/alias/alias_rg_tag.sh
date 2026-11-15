@@ -244,6 +244,10 @@ home_fries_create_aliases_rg_options() {
   #   claim_alias_or_warn "rgg" "rg --ignore-parent"
   claim_alias_or_warn "rgip" "rg --ignore-parent"
 
+  # MNEMO/2026-11-15: Trying 'rgrg', seeing if that'll make
+  # me think, "Oh, the one that uses a local .rgignore file."
+  claim_alias_or_warn "rgrg" "_hf_rg_use_rgignore"
+
   # *** Dualing Matches
 
   # USAGE: Search for lines containing two distinct terms,
@@ -526,6 +530,47 @@ _hf_tag_aliases_load() {
   if [ -s "${aliases}" ]; then
     . "${aliases}" 2>/dev/null
   fi
+}
+
+# +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ #
+
+# UCASE: Secondary set of ignore rules (alt. to `rg -u`).
+# - The homefries 'rg' default wiring uses ignore rules from both
+#   .ignore and .rgignore files (and it ignores parent files and
+#   .gitignore, e.g., 'rg --no-ignore-parent --no-ignore-vcs').
+#   - But 'rg' does not let you singly ignore '.ignore' files while
+#     respecting '.rgignore' — the 'rg --no-ignore-dot' option
+#     ignores both '.ignore' and '.rgignore' — at least not with
+#     a '--no-ignore-*' option.
+#   - We can, however, specify the ignore rules file explicitly,
+#     i.e., `rg --ignore-file=`, which, combined with 'rg -u',
+#     lets us devise an alternate set of ignore rules for a
+#     particular path.
+# - The use case here is that you normally want a path to use
+#   a certain set of rules (i.e., from '.ignore'), but you also
+#   want to make it easy to use a different set of rules (i.e.,
+#   from '.rgignore') for "special" searches.
+#   - Moreover, you want to *avoid* 'rg -u|--unrestricted', which
+#     will search *everything*, and which might lead to duplicate
+#     results (via symlinks), noisy results (searching files you
+#     don't care about), or slow performance (searching large
+#     files).
+# - So here we tell 'rg' to use an alternative ignore rules file.
+# - SAVVY: 'rg --ignore-file' lets us use whatever path we want,
+#   but we'll default to .'.rgignore', seems most reasonable.
+
+_hf_rg_use_rgignore() {
+  local ignore_file="${HOMEFRIES_RG_2DARY_IGNORE_FILE:-.rgignore}"
+
+  if ! [ -f "${ignore_file}" ]; then
+    # Altly:
+    #  >&2 echo "“Now, once again. This time, with feeling!” — Please add local '${ignore_file}' file"
+    >&2 echo "“ɴᴏᴛ ɪɴ ᴛʜɪs ᴇᴄᴏɴᴏᴍʏ!” — ERROR: Please add local '${ignore_file}' file"
+
+    return 1
+  fi
+
+  _hf_rg -u --ignore-file="${ignore_file}" "$@"
 }
 
 # +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ #
