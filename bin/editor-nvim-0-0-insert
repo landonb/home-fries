@@ -22,10 +22,15 @@
 #
 #       vim -c 'startinsert' -c 'norm! gg' "${@}"
 
-editor_vim_0_0_insert () {
-  local editor="vim"
-  if ${EDITOR_PREFER_NVIM:-false}; then
-    editor="nvim"
+editor_nvim_0_0_insert() {
+  local editor="nvim"
+
+  # E.g., "editor-nvim-0-0-insert" or "editor-vim-0-0-insert".
+  local runner="$(basename -- "$0")"
+
+  # Backwards-compatibility (for an audience of one!? =).
+  if [[ "${runner}" =~ .*-vim-.* ]] && ! ${EDITOR_PREFER_NVIM:-false}; then
+    editor="vim"
   fi
 
   ${editor} -c 'startinsert' -c 'norm! gg' "$@"
@@ -33,9 +38,8 @@ editor_vim_0_0_insert () {
 
 # ***
 
-main () {
-  editor_vim_0_0_insert "$@"
+main() {
+  editor_nvim_0_0_insert "$@"
 }
 
 main "$@"
-
