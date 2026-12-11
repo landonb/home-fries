@@ -18,7 +18,7 @@ home_fries_aliases_wire_cd_pushd_popd() {
       return
     fi
 
-    # Only on base `cd`.
+    # Only on bare `cd`.
     pushd -- "${HOME}" &>/dev/null
   }
 
