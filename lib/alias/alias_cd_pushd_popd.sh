@@ -13,7 +13,11 @@ home_fries_aliases_wire_cd_pushd_popd() {
 
   function cd() {
     if [ $# -gt 0 ]; then
-      command cd "$@"
+      # E.g., user called `cd foo`, or `cd -- foo`, etc.
+
+      # Altly:
+      #   command cd "$@"
+      builtin cd "$@"
 
       return
     fi
