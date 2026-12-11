@@ -19,7 +19,7 @@ home_fries_aliases_wire_cd_pushd_popd() {
     fi
 
     # Only on base `cd`.
-    pushd "${HOME}" &>/dev/null
+    pushd -- "${HOME}" &>/dev/null
   }
 
   # IDEA/MAYBE: Enhance completions on cdd (limit to directories).
