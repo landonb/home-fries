@@ -372,3 +372,42 @@ home_fries_configure_shell_options() {
 }
 
 # +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ #
+
+# GNOME Shell https://FreeDesktop.org paths def'ns.
+
+# NOPRI/SPIKE/2026-12-21: Should test this fresh source command.
+# - Author uses default XDG paths, so I won't notice if this isn't wired properly.
+# - Historically, Homefries (and DepoXy, etc.) have only used the XDG vars. as
+#   breadcrumbs (i.e., for findability), e.g., you might see code such as:
+#     ${XDG_CONFIG_HOME:-$HOME/.config}, but that's just been for show,
+#   because those vars were never actually defined.
+# - Note that this code runs during normal Homefries lib/ loading,
+#   and after HOME_FRIES_PRELOAD=true, so if anything uses any XDG_
+#   vars. before this code runs, they'll use the default paths.
+
+# REFER:
+# - Query directly/at runtime:
+#   $ xdg-user-dir PICTURES
+#   /home/user/Pictures
+# - Change XDG path, e.g.:
+#   xdg-user-dirs-update --set PICTURES <target-path>
+
+home_fries_source_freedesktop_xdg_vars() {
+  # SAVVY: Note that XDG_CONFIG_HOME is not defined in this file
+  # (it's probably undefined on your distro, and uses default).
+  # - OBVIY: Obviously, on macOS, XDG_ refs all fallback to defaults.
+  if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/user-dirs.dirs" ]; then
+    . "${XDG_CONFIG_HOME:-$HOME/.config}/user-dirs.dirs"
+  fi
+}
+
+# +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ #
+
+main() {
+  unset -f main
+
+  home_fries_source_freedesktop_xdg_vars
+  unset -f home_fries_source_freedesktop_xdg_vars
+}
+
+main "$@"
