@@ -353,9 +353,9 @@ invoke_privately() {
   local _srcfile="$1" # ignored
   local srctype="$2"
 
-  # E.g., _homefries_private_main_core
-  #       _homefries_private_main_host
-  #       _homefries_private_main_user
+  # CRUMB: E.g., _homefries_private_main_core
+  #              _homefries_private_main_host
+  #              _homefries_private_main_user
   local main_fcn="_homefries_private_main_${srctype}"
 
   local piping=" ├"
