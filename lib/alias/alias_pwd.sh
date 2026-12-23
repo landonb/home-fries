@@ -53,6 +53,8 @@ home_fries_aliases_wire_pwd() {
   fi
   claim_alias_or_warn "pp" "_hf_realpath_logical_tilded_clip_echo" ${force}
   claim_alias_or_warn "pP" "_hf_realpath_logical_clip_echo" ${force}
+
+  claim_alias_or_warn "pf" "_hf_realpath_logical_file_url_clip_echo" ${force}
 }
 
 home_fries_aliases_wire_rp() {
@@ -115,6 +117,10 @@ _hf_realpath_logical_tilded_clip_echo() {
   _hf_realpath_logical "$@" | tilde_for_home | _hf_clip_echo
 }
 
+_hf_realpath_logical_file_url_clip_echo() {
+  _hf_realpath_logical "$@" | file_url_for_home | _hf_clip_echo
+}
+
 _hf_realpath_logical() {
   if [ $# -eq 0 ]; then
     pwd
@@ -173,6 +179,14 @@ _hf_realpath_strip_tilded_clip_echo() {
 #   sed -E "s#^${HOME}(/|$)#~\1#"
 # - Cxref: logger.sh sourced by: source_homefries_libs_all
 tilde_for_home() { _sh_tilde_for_home "$@"; }
+
+# USAGE/2026-12-22: Author uses username- and macOS/Linux-agnostic
+# path: /private/user (I've also got /Users/user/ on both OSes), so
+# that file:///path URLs in notes are easily openable in a browser,
+# despite the user home path.
+file_url_for_home() {
+  $(gnu_sed) -E "s#^${HOME}(/|$)#file://${HOMEFRIES_FILE_URL_HOME:-${HOME}}\1#"
+}
 
 # @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ #
 
