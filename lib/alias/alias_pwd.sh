@@ -108,14 +108,14 @@ home_fries_aliases_wire_rp() {
 #   /symlink/path
 
 _hf_realpath_logical_clip_echo() {
-  _hf_realpath_logical_tilded "$@" | _hf_clip_echo
+  _hf_realpath_logical "$@" | _hf_clip_echo
 }
 
 _hf_realpath_logical_tilded_clip_echo() {
-  _hf_realpath_logical_tilded "$@" | tilde_for_home | _hf_clip_echo
+  _hf_realpath_logical "$@" | tilde_for_home | _hf_clip_echo
 }
 
-_hf_realpath_logical_tilded() {
+_hf_realpath_logical() {
   if [ $# -eq 0 ]; then
     pwd
   else
